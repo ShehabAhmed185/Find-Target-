@@ -1,0 +1,7 @@
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\bin\Debug\FindTarget.exe.config
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\bin\Debug\FindTarget.exe
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\bin\Debug\FindTarget.pdb
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\obj\Debug\FindTarget.csproj.AssemblyReference.cache
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\obj\Debug\FindTarget.csproj.CoreCompileInputs.cache
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\obj\Debug\FindTarget.exe
+C:\Users\sheha\OneDrive\Desktop\semister 8\algo\[9] Find Target\[TEMPLATE]\FindTarget\obj\Debug\FindTarget.pdb
