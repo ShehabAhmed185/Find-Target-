@@ -70,8 +70,28 @@ namespace Problem
                 int fourthMoveLeft = x - 2;
                 int fourthMoveDown = y + 3;
 
+                if(firstMoveRight <= N && firstMoveRight >=1 && firstMoveup <= N && firstMoveup >= 1)
+                {
+                    Node[i].adjc.Add(new Location { X = firstMoveRight, Y = firstMoveup });
+                }
+                if (secondMoveRight <= N && secondMoveRight >= 1 && secondMovedown <= N && secondMovedown >= 1)
+                {
+                    Node[i].adjc.Add(new Location { X = secondMoveRight, Y = secondMovedown });
+                }
+                if (thirdMoveLeft <= N && thirdMoveLeft >= 1 && thirdMoveUp <= N && thirdMoveUp >= 1)
+                {
+                    Node[i].adjc.Add(new Location { X = thirdMoveLeft, Y = thirdMoveUp });
+                }
+                if (fourthMoveLeft <= N && fourthMoveLeft >= 1 && fourthMoveDown <= N && fourthMoveDown >= 1)
+                {
+                    Node[i].adjc.Add(new Location { X = fourthMoveLeft, Y = fourthMoveDown });
+                }
             }
             return 0;
+        }
+        public static int GetIndex(int x, int y, int N)
+        {
+            return (x - 1) * N + y;
         }
         #endregion
     }
