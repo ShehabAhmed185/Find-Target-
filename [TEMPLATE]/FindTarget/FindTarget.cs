@@ -37,14 +37,49 @@ namespace Problem
         public static int Play(int N, Location src, Location target)
         {
             //REMOVE THIS LINE BEFORE START CODING
-            throw new NotImplementedException();
-
+            // throw new NotImplementedException();
+            if (src.X == target.X && src.Y == target.Y)
+                return 0;
+            return myTarget( N,  src,  target);
         }
 
         public static int myTarget(int N, Location src, Location target)
         {
             int size = N * N;
             Vertix[] Node = new Vertix[size+1];
+            initNodes(N,Node);
+            int index = GetIndex(src.X, src.Y, N);
+            Location root = Node[index].myPositoin;
+            Node[index].color = 1;      // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
+            Node[index].dest = 0;
+            Queue<Vertix> queue = new Queue<Vertix>();
+            queue.Enqueue(Node[index]);
+            while (queue.Count > 0)
+            {
+                Vertix u = queue.Dequeue();
+                if (u.myPositoin.X == target.X && u.myPositoin.Y == target.Y)
+                {
+                    return u.dest;
+                }
+                int uIndex = GetIndex(u.myPositoin.X, u.myPositoin.Y, N);
+                Node[uIndex].color = 2;
+                for (int i = 0; i < u.adjc.Count; i++)
+                {
+                    Location adj = u.adjc[i];
+                    int neighborIndex = GetIndex(adj.X, adj.Y, N);
+                   if( Node[neighborIndex].color == 0)
+                    {
+                        Node[neighborIndex].color = 1;      // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
+                        Node[neighborIndex].parent = u.myPositoin;
+                        Node[neighborIndex].dest = u.dest + 1;
+                        queue.Enqueue(Node[neighborIndex]);
+                    }
+                   
+                }
+            }
+
+
+
 
 
             return -1;
@@ -98,14 +133,14 @@ namespace Problem
     public class Vertix
     {
         public Location myPositoin;     
-        public string color;
+        public int color;
         public Location? parent;  
         public int dest;     
         public List<Location> adjc = new List<Location>();
 
         public Vertix()
         {
-            this.color = "White";
+            this.color = 0; // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
             this.parent = null;
             this.dest = -1;
         }
