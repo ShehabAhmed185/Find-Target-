@@ -46,45 +46,46 @@ namespace Problem
         public static int myTarget(int N, Location src, Location target)
         {
             int size = N * N;
-            Vertix[] Node = new Vertix[size+1];
-            initNodes(N,Node);
+            Vertix[] Node = new Vertix[size + 1];
+            initNodes(N, Node);
+
             int index = GetIndex(src.X, src.Y, N);
-            Location root = Node[index].myPositoin;
-            Node[index].color = 1;      // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
+            Node[index].color = 1;
             Node[index].dest = 0;
-            Queue<Vertix> queue = new Queue<Vertix>();
-            queue.Enqueue(Node[index]);
+
+            Queue<Location> queue = new Queue<Location>();
+            queue.Enqueue(src);
+
             while (queue.Count > 0)
             {
-                Vertix u = queue.Dequeue();
-                if (u.myPositoin.X == target.X && u.myPositoin.Y == target.Y)
+                Location u = queue.Dequeue();
+                int uIndex = GetIndex(u.X, u.Y, N);
+
+                if (u.X == target.X && u.Y == target.Y)
                 {
-                    return u.dest;
+                    return Node[uIndex].dest;
                 }
-                int uIndex = GetIndex(u.myPositoin.X, u.myPositoin.Y, N);
+
                 Node[uIndex].color = 2;
-                for (int i = 0; i < u.adjc.Count; i++)
+
+                for (int i = 0; i < Node[uIndex].adjc.Count; i++)
                 {
-                    Location adj = u.adjc[i];
+                    Location adj = Node[uIndex].adjc[i];
                     int neighborIndex = GetIndex(adj.X, adj.Y, N);
-                   if( Node[neighborIndex].color == 0)
+
+                    if (Node[neighborIndex].color == 0)
                     {
-                        Node[neighborIndex].color = 1;      // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
-                        Node[neighborIndex].parent = u.myPositoin;
-                        Node[neighborIndex].dest = u.dest + 1;
-                        queue.Enqueue(Node[neighborIndex]);
+                        Node[neighborIndex].color = 1;
+                        Node[neighborIndex].parent = u;
+                        Node[neighborIndex].dest = Node[uIndex].dest + 1;
+
+                        queue.Enqueue(adj);
                     }
-                   
                 }
             }
 
-
-
-
-
             return -1;
         }
-
         public static int initNodes(int N, Vertix[] Node)
         {
             for(int i =1; i<=N*N; i++)
