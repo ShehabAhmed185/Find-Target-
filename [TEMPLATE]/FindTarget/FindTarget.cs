@@ -45,85 +45,82 @@ namespace Problem
 
         public static int myTarget(int N, Location src, Location target)
         {
-            int size = N * N;
-            Vertix[] Node = new Vertix[size + 1];
-            initNodes(N, Node);
+            int size = N * N +1;
+            Location[] position = new Location[size];
+            int[] color = new int[size];
+            int[] dest = new int[size];
+            Queue<Location> queue = new Queue<Location>();
+            List<Location> adjc = new List<Location>();
 
             int index = GetIndex(src.X, src.Y, N);
-            Node[index].color = 1;
-            Node[index].dest = 0;
-
-            Queue<Location> queue = new Queue<Location>();
+            color[index] = 1;
+            dest[index] = 0;
             queue.Enqueue(src);
-
+            Location uPosition;
+            int uIndex;
             while (queue.Count > 0)
             {
-                Location u = queue.Dequeue();
-                int uIndex = GetIndex(u.X, u.Y, N);
-
-                if (u.X == target.X && u.Y == target.Y)
+                uPosition = queue.Dequeue();
+                uIndex = GetIndex(uPosition.X, uPosition.Y, N);
+                if (uPosition.X == target.X && uPosition.Y == target.Y)
+                    return dest[uIndex];
+                color[uIndex] = 2;
+                adjc = GetAdjacents(uPosition, N);
+                for(int i = 0; i<adjc.Count; i++)
                 {
-                    return Node[uIndex].dest;
-                }
-
-                Node[uIndex].color = 2;
-
-                for (int i = 0; i < Node[uIndex].adjc.Count; i++)
-                {
-                    Location adj = Node[uIndex].adjc[i];
-                    int neighborIndex = GetIndex(adj.X, adj.Y, N);
-
-                    if (Node[neighborIndex].color == 0)
+                    int adjIndex = GetIndex(adjc[i].X,adjc[i].Y,N);
+                    if(color[adjIndex] == 0)
                     {
-                        Node[neighborIndex].color = 1;
-                        Node[neighborIndex].parent = u;
-                        Node[neighborIndex].dest = Node[uIndex].dest + 1;
-
-                        queue.Enqueue(adj);
+                        queue.Enqueue(adjc[i]);
+                        color[adjIndex] = 1;
+                        dest[adjIndex] = dest[uIndex] + 1;
                     }
+
                 }
+
             }
+
+
 
             return -1;
         }
-        public static int initNodes(int N, Vertix[] Node)
+        public static List<Location> GetAdjacents(Location curr, int N)
         {
-            for(int i =1; i<=N*N; i++)
+            List<Location> adjc = new List<Location>();
+
+            int x = curr.X;
+            int y = curr.Y;
+
+            int firstMoveRight = x + 2;
+            int firstMoveUp = y - 3;
+
+            int secondMoveRight = x + 2;
+            int secondMoveDown = y + 3;
+
+            int thirdMoveLeft = x - 2;
+            int thirdMoveUp = y - 3;
+
+            int fourthMoveLeft = x - 2;
+            int fourthMoveDown = y + 3;
+
+            if (firstMoveRight <= N && firstMoveRight >= 1 && firstMoveUp <= N && firstMoveUp >= 1)
             {
-                Node[i] = new Vertix();
-                int x = ((i - 1) / N) + 1;
-                int y = ((i - 1) % N) + 1;
-                Node[i].myPositoin = new Location { X = x, Y = y };
-                int firstMoveRight = 2 + x;
-                int firstMoveup = y - 3;
-
-                int secondMoveRight = 2 + x;
-                int secondMovedown = y + 3;
-
-                int thirdMoveLeft = x - 2;
-                int thirdMoveUp = y - 3;
-
-                int fourthMoveLeft = x - 2;
-                int fourthMoveDown = y + 3;
-
-                if(firstMoveRight <= N && firstMoveRight >=1 && firstMoveup <= N && firstMoveup >= 1)
-                {
-                    Node[i].adjc.Add(new Location { X = firstMoveRight, Y = firstMoveup });
-                }
-                if (secondMoveRight <= N && secondMoveRight >= 1 && secondMovedown <= N && secondMovedown >= 1)
-                {
-                    Node[i].adjc.Add(new Location { X = secondMoveRight, Y = secondMovedown });
-                }
-                if (thirdMoveLeft <= N && thirdMoveLeft >= 1 && thirdMoveUp <= N && thirdMoveUp >= 1)
-                {
-                    Node[i].adjc.Add(new Location { X = thirdMoveLeft, Y = thirdMoveUp });
-                }
-                if (fourthMoveLeft <= N && fourthMoveLeft >= 1 && fourthMoveDown <= N && fourthMoveDown >= 1)
-                {
-                    Node[i].adjc.Add(new Location { X = fourthMoveLeft, Y = fourthMoveDown });
-                }
+                adjc.Add(new Location { X = firstMoveRight, Y = firstMoveUp });
             }
-            return 0;
+            if (secondMoveRight <= N && secondMoveRight >= 1 && secondMoveDown <= N && secondMoveDown >= 1)
+            {
+                adjc.Add(new Location { X = secondMoveRight, Y = secondMoveDown });
+            }
+            if (thirdMoveLeft <= N && thirdMoveLeft >= 1 && thirdMoveUp <= N && thirdMoveUp >= 1)
+            {
+                adjc.Add(new Location { X = thirdMoveLeft, Y = thirdMoveUp });
+            }
+            if (fourthMoveLeft <= N && fourthMoveLeft >= 1 && fourthMoveDown <= N && fourthMoveDown >= 1)
+            {
+                adjc.Add(new Location { X = fourthMoveLeft, Y = fourthMoveDown });
+            }
+
+            return adjc;
         }
         public static int GetIndex(int x, int y, int N)
         {
@@ -131,19 +128,5 @@ namespace Problem
         }
         #endregion
     }
-    public class Vertix
-    {
-        public Location myPositoin;     
-        public int color;
-        public Location? parent;  
-        public int dest;     
-        public List<Location> adjc = new List<Location>();
-
-        public Vertix()
-        {
-            this.color = 0; // white = 0 ,,, gray = 1 ,,,,,,,, black = 2
-            this.parent = null;
-            this.dest = -1;
-        }
-    }
+   
 }
