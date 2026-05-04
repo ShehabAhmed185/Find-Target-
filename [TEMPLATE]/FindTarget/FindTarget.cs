@@ -46,15 +46,13 @@ namespace Problem
         public static int myTarget(int N, Location src, Location target)
         {
             int size = N * N +1;
-            Location[] position = new Location[size];
-            int[] color = new int[size];
-            int[] dest = new int[size];
+            int[] isVisited = new int[size];
             Queue<Location> queue = new Queue<Location>();
             List<Location> adjc = new List<Location>();
 
+            initGrids(isVisited);
             int index = GetIndex(src.X, src.Y, N);
-            color[index] = 1;
-            dest[index] = 0;
+            isVisited[index] = 0;
             queue.Enqueue(src);
             Location uPosition;
             int uIndex;
@@ -63,17 +61,15 @@ namespace Problem
                 uPosition = queue.Dequeue();
                 uIndex = GetIndex(uPosition.X, uPosition.Y, N);
                 if (uPosition.X == target.X && uPosition.Y == target.Y)
-                    return dest[uIndex];
-                color[uIndex] = 2;
+                    return isVisited[uIndex];
                 adjc = GetAdjacents(uPosition, N);
                 for(int i = 0; i<adjc.Count; i++)
                 {
                     int adjIndex = GetIndex(adjc[i].X,adjc[i].Y,N);
-                    if(color[adjIndex] == 0)
+                    if(isVisited[adjIndex] == -1)
                     {
                         queue.Enqueue(adjc[i]);
-                        color[adjIndex] = 1;
-                        dest[adjIndex] = dest[uIndex] + 1;
+                        isVisited[adjIndex] = isVisited[uIndex] + 1;
                     }
 
                 }
@@ -83,6 +79,13 @@ namespace Problem
 
 
             return -1;
+        }
+        public static void initGrids(int[] isVisited)
+        {
+            for(int i =0;i<isVisited.Length; i++)
+            {
+                isVisited[i] = -1;
+            }
         }
         public static List<Location> GetAdjacents(Location curr, int N)
         {
